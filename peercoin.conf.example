@@ -1,0 +1,14 @@
+# Peercoin Core mainnet. Set a unique RPC password before first startup.
+server=1
+rpcuser=peercoinrpc
+rpcpassword=REPLACE_WITH_A_LONG_RANDOM_SECRET
+rpcbind=::
+rpcallowip=::1
+rpcallowip=127.0.0.1
+rpcport=9902
+port=9901
+listen=1
+prune=0
+txindex=1
+upnp=0
+natpmp=0

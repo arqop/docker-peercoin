@@ -1,0 +1,34 @@
+services:
+  peercoin:
+    image: ghcr.io/arqop/peercoin:v0.15.1ppc
+    platform: linux/amd64
+    restart: unless-stopped
+    stop_grace_period: 2m
+    user: "10001:10001"
+    command:
+      - -datadir=/home/peercoin/.peercoin
+      - -conf=/home/peercoin/.peercoin/peercoin.conf
+      - -daemon=0
+      - -printtoconsole
+      - -listen=1
+      - -port=9901
+      - -rpcport=9902
+      - -rpcbind=::
+      - -rpcallowip=::1
+      - -rpcallowip=127.0.0.1
+    ports:
+      - "9901:9901/tcp"
+    volumes:
+      - type: bind
+        source: ./peercoin-data
+        target: /home/peercoin/.peercoin
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "peercoin-cli", "-datadir=/home/peercoin/.peercoin", "-conf=/home/peercoin/.peercoin/peercoin.conf", "-rpcconnect=::1", "-rpcport=9902", "getblockcount"]
+      interval: 30s
+      timeout: 10s
+      retries: 6
+      start_period: 2m
+    logging:
+      driver: local

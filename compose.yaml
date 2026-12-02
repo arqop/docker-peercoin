@@ -13,8 +13,8 @@ services:
       - -listen=1
       - -port=9901
       - -rpcport=9902
-      - -rpcbind=::
-      - -rpcallowip=::1
+      - "-rpcbind=::"
+      - "-rpcallowip=::1"
       - -rpcallowip=127.0.0.1
     ports:
       - "9901:9901/tcp"

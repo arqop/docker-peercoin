@@ -25,7 +25,7 @@ RUN ./autogen.sh && mkdir build && cd build && ../configure \
  && install -m 0755 src/peercoind src/peercoin-cli src/peercoin-tx src/peercoin-wallet /out/bin/
 
 FROM debian:trixie-slim@sha256:5fb70129351edec3723d13f427400ecae3f13b83750e23ad47c46721effcf2db
-ARG PEERCOIN_VERSION=0.15.1ppc
+ARG PEERCOIN_VERSION=0.15.1.0
 ARG PEERCOIN_COMMIT=1af7509666a7ce68b2c6102c772ac803d214fda1
 LABEL org.opencontainers.image.title="Peercoin Core" \
       org.opencontainers.image.description="Peercoin daemon built from pinned upstream source" \
@@ -46,7 +46,7 @@ COPY --from=build /out/bin/ /usr/local/bin/
 COPY --from=build /tmp/peercoin-src/COPYING /usr/share/doc/peercoin/COPYING
 RUN ldd /usr/local/bin/peercoind /usr/local/bin/peercoin-cli > /tmp/ldd \
     && ! grep -F 'not found' /tmp/ldd \
-    && /usr/local/bin/peercoind -version | grep -F 'v0.15.1ppc' \
+    && /usr/local/bin/peercoind -version | grep -F 'v0.15.1.0' \
     && rm /tmp/ldd
 WORKDIR /home/peercoin
 USER 10001:10001

@@ -35,7 +35,7 @@ LABEL org.opencontainers.image.title="Peercoin Core" \
       org.opencontainers.image.version="${PEERCOIN_VERSION}"
 ENV DEBIAN_FRONTEND=noninteractive HOME=/home/peercoin
 RUN apt-get update && apt-get install -y --no-install-recommends \
-      ca-certificates libevent-2.1-7 libboost-filesystem1.83.0 libboost-system1.83.0 \
+      ca-certificates libevent-2.1-7t64 libevent-pthreads-2.1-7t64 libboost-filesystem1.83.0 libboost-system1.83.0 \
       libboost-thread1.83.0 libboost-chrono1.83.0 libboost-program-options1.83.0 \
       libssl3t64 libsqlite3-0 libzmq5 libdb5.3++t64 \
     && rm -rf /var/lib/apt/lists/* \

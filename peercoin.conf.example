@@ -2,9 +2,9 @@
 server=1
 rpcuser=peercoinrpc
 rpcpassword=REPLACE_WITH_A_LONG_RANDOM_SECRET
-rpcbind=::
-rpcallowip=::1
+rpcbind=127.0.0.1
 rpcallowip=127.0.0.1
+rpcallowip=10.203.77.0/24
 rpcport=9902
 port=9901
 listen=1

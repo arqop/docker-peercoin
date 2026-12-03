@@ -1,5 +1,7 @@
 services:
   peercoin:
+    networks:
+      - peercoin_net
     image: ghcr.io/arqop/peercoin:v0.15.1ppc
     platform: linux/amd64
     restart: unless-stopped
@@ -22,10 +24,15 @@ services:
         bind:
           create_host_path: false
     healthcheck:
-      test: ["CMD", "peercoin-cli", "-datadir=/home/peercoin/.peercoin", "-conf=/home/peercoin/.peercoin/peercoin.conf", "-rpcconnect=::1", "-rpcport=9902", "getblockcount"]
+      test: ["CMD", "peercoin-cli", "-datadir=/home/peercoin/.peercoin", "-conf=/home/peercoin/.peercoin/peercoin.conf", "-rpcconnect=127.0.0.1", "-rpcport=9902", "getblockcount"]
       interval: 30s
       timeout: 10s
       retries: 6
       start_period: 2m
     logging:
       driver: local
+
+networks:
+  peercoin_net:
+    external: true
+    name: arqop-stack_peercoin_net

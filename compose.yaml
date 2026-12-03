@@ -2,7 +2,7 @@ services:
   peercoin:
     networks:
       - peercoin_net
-    image: ghcr.io/arqop/peercoin:v0.15.1ppc
+    image: ghcr.io/arqop/peercoin:v0.15.1ppc-arqop1
     platform: linux/amd64
     restart: unless-stopped
     stop_grace_period: 2m
